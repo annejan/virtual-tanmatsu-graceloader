@@ -155,6 +155,19 @@
     X(gpio_install_isr_service) \
     X(graceloader_display_register_callbacks) \
     X(graceloader_get_install_basepath) \
+    X(graceloader_ulp_get_stats) \
+    X(graceloader_ulp_is_loaded) \
+    X(graceloader_ulp_is_running) \
+    X(graceloader_ulp_load_binary) \
+    X(graceloader_ulp_load_file) \
+    X(graceloader_ulp_mailbox) \
+    X(graceloader_ulp_path_abort) \
+    X(graceloader_ulp_path_poll) \
+    X(graceloader_ulp_path_request) \
+    X(graceloader_ulp_path_submit) \
+    X(graceloader_ulp_reserve_bytes) \
+    X(graceloader_ulp_start) \
+    X(graceloader_ulp_stop) \
     X(__gtdf2) \
     X(heap_caps_aligned_alloc) \
     X(heap_caps_aligned_calloc) \

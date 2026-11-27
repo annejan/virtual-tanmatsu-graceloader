@@ -55,6 +55,12 @@ include_directories(
     src/riscv
     src/shims
     ${KBELF_DIR}/include
+    # The ULP shim answers pathfinding by compiling the very file the LP core
+    # binary is built from (src/shims/ulp/pathfind_core.c, a copy kept in step
+    # by `make ulp-check`). That source includes "game/pathfind_core.h" the way
+    # the LP build includes it, so the directory holding the copy has to be on
+    # the include path.
+    src/shims/ulp
     components/pax-gfx/core/include
     components/pax-gfx/gui/include
     components/pax-codecs/include
@@ -163,6 +169,8 @@ add_library(emu_shims STATIC
     src/shims/spng_shim.c
     src/shims/esp_lcd_shim.c
     src/shims/hw_stub_shim.c
+    src/shims/ulp_shim.c
+    src/shims/ulp/pathfind_core.c
 )
 
 add_executable(graceloader-emulator

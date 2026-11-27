@@ -72,7 +72,7 @@ ifneq ($(IDF_TOOLS_PATH),)
 APP_MAKE_VARS := IDF_TOOLS_PATH=$(IDF_TOOLS_PATH)
 endif
 
-.PHONY: all build configure clean run apps apps-clean help
+.PHONY: all build configure clean run apps apps-clean help ulp-check
 .PHONY: %-build %-install %-run
 
 all: build
@@ -93,6 +93,13 @@ $(BUILD_DIR)/CMakeCache.txt: CMakeLists.txt
 
 clean:
 	rm -rf $(BUILD_DIR)
+
+# The ULP shim compiles a copy of the app's own pathfinding source and shares
+# the ULP ABI header with the app template. This says out loud when a copy has
+# gone stale, which is the failure mode where the emulator returns a route the
+# badge would not: quietly wrong instead of loudly broken.
+ulp-check:
+	@bash tools/check-vendored.sh
 
 # ------------------------------------------------------------------------ apps
 
@@ -171,6 +178,9 @@ help:
 	@echo "  make apps-clean    run each app's own 'make clean'"
 	@echo "  make submodules    fill in each app's git submodules (fresh clones)"
 	@echo "  make unstage       remove the staged apps from $(INT_DIR)/apps and $(SD_DIR)/apps"
+	@echo
+	@echo "  make ulp-check     verify the emulator's copies of the ULP ABI header and the"
+	@echo "                     app's pathfinding source are current (they must be)"
 	@echo
 	@echo "Useful variables:"
 	@echo "  APP=<name>              app for 'make run' (default: $(APP))"
