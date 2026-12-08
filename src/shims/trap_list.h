@@ -47,6 +47,7 @@
     X(bsp_i2c_primary_bus_claim) \
     X(bsp_i2c_primary_bus_get_handle) \
     X(bsp_i2c_primary_bus_release) \
+    X(bsp_input_inject_event) \
     X(bsp_input_set_backlight_brightness) \
     X(bsp_led_clear) \
     X(bsp_led_get_count) \

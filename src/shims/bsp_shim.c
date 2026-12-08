@@ -81,6 +81,9 @@ void trap_st7701_set_vcom(cpu_t *cpu) {
 void trap_bsp_input_set_backlight_brightness(cpu_t *cpu) {
     ret_u32(cpu, (uint32_t)bsp_input_set_backlight_brightness((uint8_t)arg_u32(cpu, 0)));
 }
+void trap_bsp_input_inject_event(cpu_t *cpu) {
+    ret_u32(cpu, (uint32_t)bsp_input_inject_event((bsp_input_event_t *)arg_ptr(cpu, 0)));
+}
 
 void trap_bsp_led_set_brightness(cpu_t *cpu) {
     ret_u32(cpu, (uint32_t)bsp_led_set_brightness((uint8_t)arg_u32(cpu, 0)));
