@@ -60,6 +60,17 @@ sudo apt install build-essential cmake git python3 \
                  libsdl2-dev:i386 zlib1g-dev:i386
 ```
 
+Host packages (openSUSE):
+
+```
+sudo zypper in gcc16-32bit glibc-devel-32bit zlib-devel-32bit \
+               libstdc++6-devel-gcc16-32bit sdl2-compat-devel libSDL2-2_0-0-32bit
+```
+
+openSUSE has no 32-bit SDL2 devel package. When `/usr/lib32/cmake/SDL2` is
+missing, `CMakeLists.txt` takes the SDL2 headers from the 64-bit devel package
+and links the 32-bit `/usr/lib/libSDL2-2.0.so.0` directly.
+
 Building the apps also needs the ESP-IDF `riscv32-esp-elf` toolchain. The
 Makefile looks for it in `$IDF_TOOLS_PATH`, then `~/.espressif`, `~/idf` and
 `~/esp-idf-tools`; override it per invocation with

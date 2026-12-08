@@ -34,10 +34,27 @@ endif()
 
 # Point find_package at the 32-bit (multilib) copies of these libraries
 # instead of the default 64-bit ones.
-set(SDL2_DIR /usr/lib32/cmake/SDL2)
-set(ZLIB_ROOT /usr/lib32)
+if(EXISTS /usr/lib32/cmake/SDL2)
+    # Debian/Ubuntu: libsdl2-dev:i386 ships a 32-bit CMake package.
+    set(SDL2_DIR /usr/lib32/cmake/SDL2)
+    set(ZLIB_ROOT /usr/lib32)
+    find_package(SDL2 REQUIRED)
+else()
+    # openSUSE and similar: 32-bit libraries live in /usr/lib, and only the
+    # SDL2 runtime (libSDL2-2_0-0-32bit) exists in 32-bit, with no CMake
+    # package. The SDL2 headers are the same for both word sizes, so take
+    # them from the 64-bit devel package and link the 32-bit .so directly.
+    find_path(SDL2_INCLUDE_DIR SDL.h PATH_SUFFIXES SDL2 REQUIRED)
+    find_library(SDL2_LIBRARY NAMES SDL2 SDL2-2.0 libSDL2-2.0.so.0
+                 PATHS /usr/lib NO_DEFAULT_PATH REQUIRED)
+    add_library(SDL2::SDL2 UNKNOWN IMPORTED)
+    set_target_properties(SDL2::SDL2 PROPERTIES
+        IMPORTED_LOCATION "${SDL2_LIBRARY}"
+        INTERFACE_INCLUDE_DIRECTORIES "${SDL2_INCLUDE_DIR}")
+    # SDL2main does nothing on Linux.
+    add_library(SDL2::SDL2main INTERFACE IMPORTED)
+endif()
 
-find_package(SDL2 REQUIRED)
 find_package(ZLIB REQUIRED)
 find_package(Threads REQUIRED)
 
